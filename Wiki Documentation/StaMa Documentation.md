@@ -288,7 +288,6 @@ local Can_Afford = StaMa.Computor.new(function()
 end, "Can_Afford");
 
 StaMa.Effect.new(function()
-	Buy_Button.Active = Can_Afford:Get();
 	Buy_Button.Text = if Can_Afford:Get() then "Buy - 250 Coins" else "Not enough Coins";
 end, "Buy_Button_State");
 ```
