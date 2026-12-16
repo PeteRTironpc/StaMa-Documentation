@@ -123,7 +123,7 @@ If the Updater returns a Function, it is kept as the Effect's `Cleanup` and runs
 
 > # Effect:Unsubscribe(): ()
 
-Stops the Effect for good: runs its Cleanup, detaches its dependencies and leaves the queue.
+Stops the Effect: runs its Cleanup, detaches its dependencies and leaves the queue. The object stays alive - use `Destroy` to remove it completely.
 
 ## ----------------
 
@@ -180,7 +180,7 @@ It never runs the Getter - that only happens on a read.
 
 > # Computor:Unsubscribe(): ()
 
-Detaches the Computor from its dependencies and its Subscribers from it.
+Detaches the Computor from its dependencies and its Subscribers from it. The object stays alive - use `Destroy` to remove it completely.
 
 ## ----------------
 
@@ -221,7 +221,7 @@ ScreenScope:Run(function()
 	end, "CoinsLabel");
 end);
 -- later
-ScreenScope:Unsubscribe();
+ScreenScope:Destroy();
 ```
 
 ## ----------------
@@ -229,7 +229,7 @@ ScreenScope:Unsubscribe();
 > # Scope:Unsubscribe(): ()
 
 Runs every registered Function and clears the list.
-Idempotent.
+Idempotent. The Scope stays in the Debug list - `Destroy` removes it.
 
 ## ----------------
 
@@ -319,7 +319,7 @@ Menu_Scope:Run(function()
 end);
 
 -- when the menu closes: every Signal, Effect and Scope inside is gone
-Menu_Scope:Unsubscribe();
+Menu_Scope:Destroy();
 ```
 
 ### When not to use it

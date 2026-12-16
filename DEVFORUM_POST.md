@@ -76,7 +76,7 @@ ScreenScope:Run(function()
 	end, "LabelEffect");
 end);
 
-ScreenScope:Unsubscribe(); -- Signal, Effect and their Scopes are gone
+ScreenScope:Destroy(); -- Signal, Effect and their Scopes are gone
 ```
 
 Group several writes when Effects read them:
@@ -123,7 +123,7 @@ Menu_Scope:Run(function()
 	end, "Tab_Switcher");
 end);
 
-Menu_Scope:Unsubscribe(); -- the whole screen's state is gone
+Menu_Scope:Destroy(); -- the whole screen's state is gone
 ```
 
 ### Where it does not fit

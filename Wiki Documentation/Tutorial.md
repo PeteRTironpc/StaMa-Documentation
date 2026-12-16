@@ -90,7 +90,7 @@ ScreenScope:Run(function()
 end);
 
 -- later: destroys the Signal, the Effect and their Scopes
-ScreenScope:Unsubscribe();
+ScreenScope:Destroy();
 ```
 
 ## ----------------
