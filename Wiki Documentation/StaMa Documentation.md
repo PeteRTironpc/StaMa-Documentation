@@ -1,9 +1,10 @@
 # :scroll: StaMa Documentation
 
-StaMa is a small, dependency-free reactive library for ROBLOX.
-Everything is a node in one dependency graph: values that know who reads them, effects that re-run only when something they read really changed, and lazy derived values in between.
+StaMa is a state manager for ROBLOX. You keep state in Signals, derive from it with Computors, and let Effects react when something they use actually changed. One folder of Luau, no dependencies.
 
 The module lives at `ReplicatedStorage.Shared.Shared_Modules.StaMa`.
+
+Or get the model from the Creator Store: https://create.roblox.com/store/asset/112057775389454/StaMa-State-Manager-Library-ROBLOX
 
 ```lua
 local StaMa = require(ReplicatedStorage.Shared.Shared_Modules.StaMa);
@@ -31,7 +32,7 @@ Every object has two sides:
 
 > # Signal.new(InitialValue: any, EqualsFunction: ((any, any) -> boolean)?, Name: string?)
 
-Creates a reactive value.
+Creates a value other code can watch.
 
 ```lua
 local Coins = StaMa.Signal.new(0, nil, "Coins");
@@ -271,6 +272,62 @@ A text listing of every live object:
 [Effect] TotalLabel  Runs# = 2 depends on: Total
 [Scope] Total_Scope  unsubscribers = 0  unsubscribed = false
 ```
+
+## ----------------
+
+# :hammer: Where to Use It
+
+### A shop button that knows when you can afford it
+
+```lua
+local Coins = Player_Data.Coins; -- a Signal
+local Price = StaMa.Signal.new(250, nil, "Price");
+
+local Can_Afford = StaMa.Computor.new(function()
+	return Coins:Get() >= Price:Get();
+end, "Can_Afford");
+
+StaMa.Effect.new(function()
+	Buy_Button.Active = Can_Afford:Get();
+	Buy_Button.Text = if Can_Afford:Get() then "Buy - 250 Coins" else "Not enough Coins";
+end, "Buy_Button_State");
+```
+
+The button never needs a refresh call: change the price or the Coins and it follows. Five buttons can read the same `Can_Afford` - each costs a comparison, not a recompute.
+
+### A quest tracker
+
+```lua
+local Quest_Progress = StaMa.Signal.new(0, nil, "Quest_Progress");
+local Quest_Goal = 10;
+
+StaMa.Effect.new(function()
+	Quest_Label.Text = "Collect " .. Quest_Progress:Get() .. " / " .. Quest_Goal;
+end, "Quest_Label");
+```
+
+### A menu screen that cleans itself up
+
+```lua
+local Menu_Scope = StaMa.Scope.new("Menu_Scope");
+Menu_Scope:Run(function()
+	local Selected_Tab = StaMa.Signal.new("Pets", nil, "Selected_Tab");
+	StaMa.Effect.new(function()
+		for _, Tab in Tabs do
+			Tab.Visible = Tab.Name == Selected_Tab:Get();
+		end;
+	end, "Tab_Switcher");
+end);
+
+-- when the menu closes: every Signal, Effect and Scope inside is gone
+Menu_Scope:Unsubscribe();
+```
+
+### When not to use it
+
+- One-off values that never change - a plain variable is enough.
+- Per-frame numbers like camera position or velocity - the graph costs more than reading them.
+- Anything that must yield inside a getter or updater - the flush assumes the main thread.
 
 ## ----------------
 
