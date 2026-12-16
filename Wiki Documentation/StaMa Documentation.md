@@ -67,7 +67,7 @@ Returns the value the Signal had before its last change.
 
 Sets a new value.
 If `NewValue` is a Function, the new value is what it returns for the current value.
-The `EqualsFunction` (or `==`) decides whether anything changed.
+The `EqualsFunction` (or `==`) decides whether anything changes based on it's returned boolean.
 
 ```lua
 Coins:Set(5);
