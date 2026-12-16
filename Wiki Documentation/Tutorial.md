@@ -135,7 +135,6 @@ local Can_Afford = StaMa.Computor.new(function()
 end, "Can_Afford");
 
 StaMa.Effect.new(function()
-	Buy_Button.Active = Can_Afford:Get();
 	Buy_Button.Text = if Can_Afford:Get() then "Buy - 250 Coins" else "Not enough Coins";
 end, "Buy_Button_State");
 ```
@@ -143,6 +142,7 @@ end, "Buy_Button_State");
 Run it once - the button starts correct. Earn coins, change the price, or reset the player: the button updates itself, because it only ever reads `Can_Afford`.
 
 The same `Can_Afford` can feed a second button, a tooltip or a sound. Each reader adds one comparison, not one recompute.
+This module is used for when you update values lots of times and you have lots of places who reads off those values, and changes properties depending on the new changes;
 
 # :nine: Rules To Remember
 
