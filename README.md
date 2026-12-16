@@ -17,7 +17,7 @@ Check all the versions of StaMa in the Patch Notes:
 
 # WHAT IS STAMA
 
-StaMa is a state manager for ROBLOX - no dependencies, one folder:
+StaMa is a state manager for ROBLOX - no dependencies, one Module:
 - **Signal** - a value that knows who reads it.
 - **Computor** - a derived value that only recomputes when somebody reads it.
 - **Effect** - code that re-runs only when something it read really changed.
