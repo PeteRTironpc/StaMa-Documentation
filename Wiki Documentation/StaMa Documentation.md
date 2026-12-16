@@ -28,7 +28,7 @@ Every object has two sides:
 
 ## ----------------
 
-# :signal: Signal
+# 🚦 Signal
 
 > # Signal.new(InitialValue: any, EqualsFunction: ((any, any) -> boolean)?, Name: string?)
 
