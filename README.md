@@ -25,4 +25,7 @@ StaMa is a state manager for ROBLOX - no dependencies, one folder:
 
 # GET THE MODEL
 
+From the Creator Store:
 https://create.roblox.com/store/asset/112057775389454/StaMa-State-Manager-Library-ROBLOX
+
+Or download it from this repository: [StaMa.rbxm](StaMa.rbxm)

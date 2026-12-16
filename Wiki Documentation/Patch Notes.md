@@ -61,3 +61,5 @@
 # Get Version -> 1.0.0 here:
 
 https://create.roblox.com/store/asset/112057775389454/StaMa-State-Manager-Library-ROBLOX
+
+Or from this repository: [StaMa.rbxm](StaMa.rbxm)
