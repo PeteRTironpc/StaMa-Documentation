@@ -1,6 +1,6 @@
 # :scroll: StaMa Tutorial
 
-This tutorial gets you from an empty place to a working reactive screen.
+This tutorial will teach you the basics to knowing how a state manager library works.
 
 ## ----------------
 
