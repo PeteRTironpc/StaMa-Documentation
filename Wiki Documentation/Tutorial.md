@@ -6,10 +6,10 @@ This tutorial will teach you the basics to knowing how a state manager library w
 
 # :one: Install
 
-Put the `StaMa` folder in `ReplicatedStorage.Shared.Shared_Modules`.
+Install `StaMa` and require it.
 
 ```lua
-local StaMa = require(ReplicatedStorage.Shared.Shared_Modules.StaMa);
+local StaMa = require(...);
 ```
 
 ## ----------------
